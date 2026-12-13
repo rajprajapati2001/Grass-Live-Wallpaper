@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grass Live</string>
+    <string name="title_activity_main">Grass Live</string>
+    <string name="package_name">com.grasslive.wallpaper</string>
+    <string name="custom_url_scheme">com.grasslive.wallpaper</string>
+    <string name="wallpaper_description">Grass Live Wallpaper • (Live Clock / Day Cycle / Manual)</string>
+</resources>

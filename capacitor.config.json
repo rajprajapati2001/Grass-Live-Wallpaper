@@ -1,0 +1,9 @@
+{
+  "appId": "com.grasslive.wallpaper",
+  "appName": "Grass Live",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#03102d",
+    "allowMixedContent": false
+  }
+}

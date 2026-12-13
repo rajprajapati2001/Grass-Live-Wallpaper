@@ -1,0 +1,6 @@
+{
+  "name": "Grass Live Wallpaper",
+  "description": "An interactive 60fps live grass wallpaper inspired by Android 4 Grass-ICS, featuring Perlin wind physics, real-time solar sky transitions, touch effects, and particle animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
