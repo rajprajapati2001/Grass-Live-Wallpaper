@@ -21,10 +21,6 @@ out/
 
 # Gradle files
 .gradle/
-build/generated/
-build/intermediates/
-build/outputs/logs/
-build/outputs/sdk-dependencies/
 
 # Local configuration file (sdk path, etc)
 local.properties
