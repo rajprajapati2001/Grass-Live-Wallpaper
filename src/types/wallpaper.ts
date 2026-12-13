@@ -71,7 +71,7 @@ export const CLASSIC_ICS_DEFAULTS: WallpaperConfig = {
   touchRadius: 150,
   touchForce: 1.25,
   touchBurst: true,
-  touchRippleGlow: true,
+  touchRippleGlow: false,
 
   particleType: 'fireflies',
   particleDensity: 48,

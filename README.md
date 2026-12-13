@@ -1,7 +1,12 @@
 <div align="center">
-  <img src="public/assets/mainicon/live_grass_wallpaper-logo-256_ee229c5e.png" alt="Grass Live Logo" width="140" style="border-radius: 20%;" />
+  <img src="public/assets/mainicon/live_grass_wallpaper-logo-512_2aa1e79e.png" alt="Grass Live Logo" width="140" style="border-radius: 20%;" />
   <h2>Grass Live</h2>
+</div> 
+
+  ![LongSkyScreen](/longscreen-allgrasslivewallpaper.jpg)  
+<div>
   <p>Grass Live is a modern, 60fps interactive recreation of the iconic Android 4 (Ice Cream Sandwich) Grass Live Wallpaper. Built with WebGL2 and delta-time spring physics, it brings real-time solar sky cycles, Perlin wind turbulence, customizable touch ripples, particle animations, and a modernized Android 14+ Kotlin/OpenGL ES 3.0 reference port.</p>
+</div>
 
   <div align="center">
     <a href="#" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=FFFFFF" alt="npm badge" style="height:28px;margin:4px;vertical-align:middle;" /></a>
@@ -11,7 +16,12 @@
     <a href="#" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/TypeScript-%233178C6.svg?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript badge" style="height:28px;margin:4px;vertical-align:middle;" /></a>
     <a href="#" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/WebGL2-990000?style=for-the-badge&logo=webgl&logoColor=white" alt="WebGL2 badge" style="height:28px;margin:4px;vertical-align:middle;" /></a>
   </div>
-</div>
+
+---
+
+🌐 Web Live: [grasslivewallpaper.vercel.app](https://grasslivewallpaper.vercel.app/)
+
+📱 Android APK: [Download Grass Live Wallapaer APK](https://github.com/rajprajapati2001/Grass-Live-Wallpaper/raw/refs/heads/main/android/app/build/outputs/apk/release/app-release.apk)
 
 ---
 
@@ -22,6 +32,7 @@
 - **Icons**: Lucide React & classic Android 4 Launcher Dock Assets
 
 ---
+![feature-shot](/feature-design-image.jpg)  
 
 ## ✨ Key Features
 - **60fps Anti-Aliased Grass Mesh**: Multi-segment tapered grass ribbons rendered via indexed WebGL2 triangle strips with smooth sub-pixel edge anti-aliasing.
@@ -112,6 +123,22 @@ npm run lint
 ```
 
 ---
+## 🏃🏻‍♂️‍➡️ Quick Build 
+ 
+```bash
+npm run build
+npx cap sync
+
+cd android
+
+.\gradlew.bat clean
+.\gradlew.bat assembleDebug
+.\gradlew.bat assembleRelease
+```
+
+on `android\app\build\outputs\apk\release\app-release.apk` get the Signed APK...
+
+---
 
 ## 📱 Build Signed Android APK (Capacitor + Native Live Wallpaper)
 
@@ -141,3 +168,5 @@ This project is open-source under the [MIT License](https://opensource.org/licen
 
 ---
 **Raj Prajapati**
+
+Developed on `13th December 2026`/`Sunday`.

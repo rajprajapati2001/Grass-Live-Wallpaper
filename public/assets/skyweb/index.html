@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky Time Slider</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --sky-top: #020111;
+      --sky-bottom: #1b1f3b;
+      --sky-text: #fff;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+      color: var(--sky-text);
+      background: linear-gradient(
+        to bottom,
+        var(--sky-top),
+        var(--sky-bottom)
+      );
+      transition: background 250ms ease, color 250ms ease;
+    }
+
+    main {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .time-display {
+      font-size: clamp(3rem, 12vw, 7rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 20px rgb(0 0 0 / 18%);
+    }
+
+    .hint { opacity: 0.8; }
+
+    .controls {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 16px 20px max(18px, env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, rgb(0 0 0 / 18%));
+    }
+
+    .labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      --fill: 0%;
+      display: block;
+      width: 100%;
+      height: 10px;
+      margin: 0;
+      border-radius: 999px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: linear-gradient(
+        to right,
+        rgb(255 255 255 / 95%) var(--fill),
+        rgb(255 255 255 / 35%) var(--fill)
+      );
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      border: 3px solid white;
+      border-radius: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #263248;
+      box-shadow: 0 1px 8px rgb(0 0 0 / 25%);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: #263248;
+      box-shadow: 0 1px 8px rgb(0 0 0 / 25%);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 3px solid rgb(255 255 255 / 75%);
+      outline-offset: 5px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="time-display" id="timeDisplay">12:00</div>
+      <p class="hint">Drag the slider to change the time and sky</p>
+    </div>
+  </main>
+
+  <section class="controls" aria-label="Time control">
+    <div class="labels">
+      <span>00:00</span>
+      <span id="sliderTime">12:00</span>
+      <span>24:00</span>
+    </div>
+    <input
+      id="timeSlider"
+      type="range"
+      min="0"
+      max="1440"
+      step="1"
+      value="720"
+      aria-label="Time of day"
+    >
+  </section>
+
+  <script>
+    // Each entry is: [top color, bottom color, text color]
+    const sky = [
+      ["#020111", "#1b1f3b", "#ffffff"],
+      ["#03031a", "#242a52", "#ffffff"],
+      ["#05051f", "#2f3564", "#ffffff"],
+      ["#0a0d2e", "#3f4b78", "#ffffff"],
+      ["#1b1e3a", "#5f7fa6", "#ffffff"],
+      ["#2c3e6e", "#9db7d5", "#ffffff"],
+      ["#ffb56b", "#6a82fb", "#1e293b"],
+      ["#ffcc88", "#b7dcff", "#1e293b"],
+      ["#87ceeb", "#e6f7ff", "#1e293b"],
+      ["#6ec6ff", "#f0fbff", "#1e293b"],
+      ["#59b7ff", "#e0f4ff", "#1e293b"],
+      ["#4aaeff", "#d9f0ff", "#1e293b"],
+      ["#3fa9ff", "#bde4ff", "#1e293b"],
+      ["#48b0ff", "#d4f1ff", "#1e293b"],
+      ["#55b8ff", "#e2f6ff", "#1e293b"],
+      ["#66c2ff", "#f0fbff", "#1e293b"],
+      ["#7acbff", "#ffffff", "#1e293b"],
+      ["#ffb46b", "#ffd699", "#1e293b"],
+      ["#ff9966", "#ffcc70", "#ffffff"],
+      ["#ff7043", "#3a3a6a", "#ffffff"],
+      ["#ff512f", "#1b2735", "#ffffff"],
+      ["#2c3e50", "#0f1724", "#ffffff"],
+      ["#16222a", "#0b1320", "#ffffff"],
+      ["#0f2027", "#2c5364", "#ffffff"],
+      ["#020111", "#1b1f3b", "#ffffff"] // 24:00, same as midnight
+    ];
+
+    const slider = document.getElementById("timeSlider");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const sliderTime = document.getElementById("sliderTime");
+
+    function hexToRgb(hex) {
+      const value = hex.replace("#", "");
+      return {
+        r: parseInt(value.slice(0, 2), 16),
+        g: parseInt(value.slice(2, 4), 16),
+        b: parseInt(value.slice(4, 6), 16)
+      };
+    }
+
+    function mixColors(colorA, colorB, amount) {
+      const a = hexToRgb(colorA);
+      const b = hexToRgb(colorB);
+      const channel = key => Math.round(a[key] + (b[key] - a[key]) * amount);
+      return `rgb(${channel("r")}, ${channel("g")}, ${channel("b")})`;
+    }
+
+    function formatTime(minutes) {
+      if (minutes >= 1440) return "24:00";
+      const hours = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+      return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+    }
+
+    function updateSky() {
+      const minutes = Number(slider.value);
+      const hourPosition = minutes / 60;
+      const currentHour = Math.min(Math.floor(hourPosition), 23);
+      const fraction = hourPosition - currentHour;
+
+      const current = sky[currentHour];
+      const next = sky[currentHour + 1];
+
+      document.documentElement.style.setProperty(
+        "--sky-top",
+        mixColors(current[0], next[0], fraction)
+      );
+      document.documentElement.style.setProperty(
+        "--sky-bottom",
+        mixColors(current[1], next[1], fraction)
+      );
+      document.documentElement.style.setProperty(
+        "--sky-text",
+        fraction < 0.5 ? current[2] : next[2]
+      );
+
+      const time = formatTime(minutes);
+      timeDisplay.textContent = time;
+      sliderTime.textContent = time;
+      slider.style.setProperty("--fill", `${(minutes / 1440) * 100}%`);
+    }
+
+    slider.addEventListener("input", updateSky);
+    updateSky();
+  </script>
+</body>
+</html>
