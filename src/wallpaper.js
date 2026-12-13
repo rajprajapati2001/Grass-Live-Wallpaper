@@ -230,6 +230,7 @@ export function startWallpaper(canvas, options = {}) {
   let cycle = Number(slider?.value ?? 0.42);
   let paused = false;
   let previousTime;
+  let elapsed = 0;
   let animationId;
   let pixelRatio = 1;
   const uniform = (program, name) => gl.getUniformLocation(program, name);
@@ -249,6 +250,7 @@ export function startWallpaper(canvas, options = {}) {
     const time = now * 0.001;
     const delta = previousTime === undefined ? 0 : Math.min(time - previousTime, 0.1);
     previousTime = time;
+    if (!paused) elapsed += delta;
     if (!paused) {
       if (slider && document.activeElement !== slider) {
         cycle = (cycle + delta / CYCLE_SECONDS) % 1;
@@ -261,7 +263,7 @@ export function startWallpaper(canvas, options = {}) {
     } else if (slider) {
       cycle = Number(slider.value);
     }
-    advanceEffects(effects, delta);
+    if (!paused) advanceEffects(effects, delta);
     resize();
 
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -277,7 +279,7 @@ export function startWallpaper(canvas, options = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     gl.useProgram(scene.grassProgram);
-    gl.uniform1f(uniform(scene.grassProgram, "uTime"), time);
+    gl.uniform1f(uniform(scene.grassProgram, "uTime"), elapsed);
     gl.uniform2f(uniform(scene.grassProgram, "uResolution"), canvas.width, canvas.height);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, GRASS_COUNT);
 
