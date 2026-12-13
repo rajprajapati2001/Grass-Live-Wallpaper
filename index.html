@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233b">
+    <title>Grass — Live Wallpaper</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <canvas id="wallpaper" aria-label="Animated grass live wallpaper"></canvas>
+      <section class="intro" aria-label="Wallpaper information">
+        <p class="eyebrow">A little Android nostalgia</p>
+        <h1>Grass</h1>
+        <p class="hint">Tap or touch the meadow to make a ripple</p>
+      </section>
+      <section class="controls" aria-label="Wallpaper controls">
+        <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+        <label for="time-of-day">Time of day</label>
+        <input id="time-of-day" type="range" min="0" max="1" step="0.001" value="0.42" aria-label="Time of day">
+      </section>
+      <p id="webgl-error" class="error" role="alert" hidden>
+        This wallpaper needs a browser with WebGL 2 support.
+      </p>
+    </main>
+    <script type="module" src="./src/wallpaper.js"></script>
+  </body>
+</html>

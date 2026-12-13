@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+main {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #10233b;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.intro {
+  position: absolute;
+  top: clamp(2rem, 8vh, 5rem);
+  left: clamp(1.5rem, 7vw, 6rem);
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgb(3 18 37 / 42%);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: rgb(255 255 255 / 76%);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.hint {
+  margin: 1rem 0 0;
+  color: rgb(255 255 255 / 85%);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+.controls {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  background: rgb(9 26 43 / 42%);
+  color: white;
+  font-size: 0.8rem;
+  backdrop-filter: blur(14px);
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  width: clamp(5rem, 13vw, 9rem);
+  accent-color: #b6e89a;
+}
+
+.error {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #331e21;
+  color: #fff;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .controls {
+    right: 1rem;
+    left: 1rem;
+    justify-content: space-between;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

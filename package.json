@@ -1,0 +1,8 @@
+{
+  "name": "grass-live-wallpaper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
